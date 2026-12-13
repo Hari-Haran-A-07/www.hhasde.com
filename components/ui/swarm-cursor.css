@@ -1,0 +1,31 @@
+.swarm-cursor-root {
+  position: relative;
+  isolation: isolate;
+}
+
+.swarm-cursor-root[data-hide-cursor="true"],
+.swarm-cursor-root[data-hide-cursor="true"] * {
+  cursor: none !important;
+}
+
+.swarm-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.swarm-cursor-canvas[data-active="true"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swarm-cursor-canvas {
+    display: none !important;
+  }
+}
